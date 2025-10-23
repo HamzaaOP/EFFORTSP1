@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Question! 💍</title>
+    <style>
+        :root {
+            --primary-color: #ff69b4;
+            --secondary-color: #ffee00;
+            --bg-color: #1a1a2e;
+            --text-color: #ffffff;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .proposal-container {
+            padding: 50px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary-color), #ff0077);
+            box-shadow: 0 0 50px var(--primary-color);
+            position: relative;
+            animation: fadeInScale 1s ease-out;
+            max-width: 90%;
+        }
+        .big-question {
+            font-size: clamp(2em, 8vw, 4em);
+            color: white;
+            text-shadow: 0 0 15px var(--secondary-color);
+            margin-bottom: 50px;
+        }
+        .answer-button {
+            font-size: 2.5em;
+            padding: 25px 50px;
+            margin: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+        #yes-button {
+            background-color: #00ff77;
+            color: var(--bg-color);
+            box-shadow: 0 0 20px #00ff77;
+            animation: sparkle 1s infinite alternate;
+        }
+        #yes-button:hover {
+            transform: scale(1.05);
+        }
+        #no-button {
+            background-color: #ff0000;
+            color: white;
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 1em;
+            padding: 10px 20px;
+            transition: all 0.3s;
+            z-index: 5;
+        }
+
+        /* Modal/Popup Styles */
+        .custom-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            z-index: 2000;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            animation: popIn 0.3s ease-out;
+            max-width: 80%;
+        }
+        .popup-success { background: #00cc66; }
+        .popup-error { background: #ff0000; }
+        .popup-close-btn {
+            margin-top: 15px; 
+            padding: 8px 20px; 
+            border-radius: 50px; 
+            border: none; 
+            background: white; 
+            cursor: pointer;
+            font-size: 1em;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Animations */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes sparkle {
+            from { box-shadow: 0 0 20px #00ff77; }
+            to { box-shadow: 0 0 40px #00ff77, 0 0 10px white; }
+        }
+    </style>
+</head>
+<body>
+    <div class="proposal-container">
+        <p style="font-size: 1.5em;">AB ITNA SAB KUCH KE BAAD FINALLLY,</p>
+        <h1 class="big-question">Will you be my kaleshi girlfreind forever??</h1>
+
+        <button id="yes-button" class="answer-button">YES! 🥰</button>
+        <button id="no-button" class="answer-button">No 🥺</button>
+    </div>
+
+    <script>
+        const yesButton = document.getElementById('yes-button');
+        const noButton = document.getElementById('no-button');
+        const container = document.querySelector('.proposal-container');
+
+        // Function to create the custom, on-page popup
+        function showPopup(title, message, isError) {
+            const popup = document.createElement('div');
+            popup.classList.add('custom-popup', isError ? 'popup-error' : 'popup-success');
+            popup.innerHTML = `
+                <h2 style="margin: 0 0 10px; font-size: 2em;">${title}</h2>
+                <p style="font-size: 1.2em;">${message}</p>
+                <button onclick="this.parentNode.remove()" class="popup-close-btn">Close</button>
+            `;
+            document.body.appendChild(popup);
+        }
+
+        // YES Button Logic
+        yesButton.addEventListener('click', () => {
+            showPopup("💖 OMG! saccchhiiiiiiiiiiii! 💖", "Finallyyyyy meri mehnat ka fal mil gayaaaaa 🥳🥳🥳🥳🥳🤩🤩🤩🤩🤩🤩", false);
+        });
+
+        // NO Button Logic (Running Away)
+        noButton.addEventListener('mouseover', () => {
+            const containerRect = container.getBoundingClientRect();
+            const noRect = noButton.getBoundingClientRect();
+            
+            let newX, newY;
+            do {
+                // Generate random position within container's local coordinates
+                newX = Math.random() * (containerRect.width - noRect.width - 40);
+                newY = Math.random() * (containerRect.height - noRect.height - 40);
+            } while (
+                // Keep away from the center (where the YES button is)
+                newX > containerRect.width/2 - 150 && newX < containerRect.width/2 + 150 &&
+                newY > containerRect.height/2 - 150 && newY < containerRect.height/2 + 150
+            );
+
+            // Set position relative to the container
+            noButton.style.left = `${newX}px`;
+            noButton.style.top = `${newY}px`;
+        });
+
+        noButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPopup("⛔ ERROR! ⛔", "Seriously? That button is clearly broken. It's only programmed to register a YES! PLSSS HAAA BOLDEE MERI MAA BHOT MEHNAT KIYA HUUU 😭", true);
+        });
+    </script>
+</body>
+</html>
